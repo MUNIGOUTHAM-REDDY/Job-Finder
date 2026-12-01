@@ -68,7 +68,11 @@ input.btn { cursor: text; }
 .linkish { border: 0; background: none; padding: 0; color: var(--accent); cursor: pointer; font: inherit; }
 
 /* searches */
-.sgrid { padding: 4px 20px 32px; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); align-items: start; }
+.sgrid { padding: 4px 20px 32px; display: grid; gap: 14px; grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 1440px; }
+.sgrid > * { grid-column: 1 / -1; }
+.sgrid > [data-roles] { align-self: start; }
+@media (min-width: 720px) { .sgrid > [data-roles] { grid-column: span 3; } }
+@media (min-width: 1080px) { .sgrid > [data-search] { grid-column: span 2; } }
 .sgrid h3 { margin: 0; font-size: 14px; }
 .sgrid .hint { color: var(--muted); margin: 4px 0 0; font-size: 12px; }
 .srow { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -78,8 +82,9 @@ input.btn { cursor: text; }
 .schip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 5px 3px 10px; border-radius: 999px; background: var(--accent-soft); color: #4b3dc0; font-size: 12px; }
 .schip button { border: 0; background: none; cursor: pointer; color: inherit; font-size: 14px; line-height: 1; padding: 0 3px; }
 .schip.off { background: var(--hover); color: var(--muted); text-decoration: line-through; padding-right: 10px; cursor: pointer; border: 0; font: inherit; font-size: 12px; }
-.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; }
-.checks label, .switch { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+.checks label, .switch { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.sgrid input[data-role] { flex: 1 1 180px; justify-content: flex-start; cursor: text; }
 .warn { color: #a35c00; font-size: 12px; margin-top: 10px; }
 
 /* insights */
@@ -127,15 +132,17 @@ input.btn { cursor: text; }
 .desc { white-space: pre-wrap; max-height: 360px; overflow-y: auto; }
 @media (max-width: 760px) { .jr { grid-template-columns: minmax(0, 1fr) auto; } .jr .hide-sm { display: none; } .jt { margin: 0 16px 24px; } .chips { padding: 0 16px 10px; } }
 
-/* drawer */
-.scrim { position: fixed; inset: 0; background: rgba(15,20,30,.25); opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 10; }
+/* job details: a centred window, or a bottom sheet on phones */
+.scrim { position: fixed; inset: 0; background: rgba(15,20,30,.45); opacity: 0; pointer-events: none; transition: opacity .15s; z-index: 10; }
 .scrim.on { opacity: 1; pointer-events: auto; }
-.drawer { position: fixed; top: 0; right: 0; height: 100%; width: min(480px, 100%); background: var(--panel); box-shadow: -8px 0 24px rgba(16,24,40,.12);
-          transform: translateX(100%); transition: transform .18s ease; z-index: 11; display: flex; flex-direction: column; }
-.drawer.on { transform: none; }
-.d-head { padding: 18px 20px 12px; border-bottom: 1px solid var(--line); }
+.drawer { position: fixed; top: 50%; left: 50%; width: min(720px, calc(100% - 32px)); max-height: 88vh; max-height: 88dvh; background: var(--panel);
+          border-radius: 14px; box-shadow: 0 24px 64px rgba(16,24,40,.28); overflow: hidden; z-index: 11; display: flex; flex-direction: column;
+          transform: translate(-50%, -48%); opacity: 0; visibility: hidden; transition: opacity .15s, transform .15s, visibility .15s; }
+.drawer.on { transform: translate(-50%, -50%); opacity: 1; visibility: visible; }
+body:has(.drawer.on) { overflow: hidden; }
+.d-head { padding: 18px 20px 12px; border-bottom: 1px solid var(--line); flex: none; }
 .d-head h2 { font-size: 17px; margin: 6px 0 2px; }
-.d-body { padding: 16px 20px 28px; overflow-y: auto; display: grid; gap: 16px; }
+.d-body { padding: 16px 20px 28px; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 16px; align-content: start; grid-template-columns: minmax(0, 1fr); }
 .d-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--faint); margin-bottom: 6px; }
 select.status { border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; background: var(--panel); }
@@ -145,7 +152,8 @@ select.status { border: 1px solid var(--line); border-radius: 8px; padding: 6px 
 .events li { display: grid; grid-template-columns: 92px 1fr; gap: 8px; color: var(--muted); }
 .events li span:first-child { color: var(--faint); font-size: 12px; }
 textarea { width: 100%; min-height: 90px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; resize: vertical; }
-.x { margin-left: auto; border: 0; background: none; cursor: pointer; font-size: 20px; color: var(--muted); line-height: 1; }
+.x { margin: -8px -10px -8px auto; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; cursor: pointer; font-size: 24px; color: var(--muted); line-height: 1; }
+.x:hover { background: var(--hover); }
 a { color: #5b4bd5; }
 
 /* connect */
@@ -157,16 +165,69 @@ a { color: #5b4bd5; }
 .toast.on { opacity: 1; }
 @media (max-width: 640px) { .top, .toolbar { padding-left: 16px; padding-right: 16px; } .board { padding: 4px 16px 24px; } .kpis { margin-left: 0; } }
 
+@media (max-width: 640px) {
+  .drawer { top: auto; bottom: 0; left: 0; width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 18px 18px 0 0; transform: translateY(100%); transition: transform .2s ease, opacity .2s, visibility .2s; }
+  .drawer.on { transform: none; }
+  .d-head, .d-body { padding-left: 16px; padding-right: 16px; }
+  .d-body { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+  input, select, textarea { font-size: 16px !important; }  /* stops iPhones zooming in on focus */
+  .tabs { overflow-x: auto; } .tabs .tab { flex: none; }
+  .kpis { width: 100%; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; }
+  .filterbar { flex-wrap: nowrap; overflow-x: auto; padding-left: 16px; padding-right: 16px; } .filterbar > * { flex: none; } .filterbar .sep { display: none; }
+}
+
 /* map */
 .mapwrap { display: grid; grid-template-columns: 340px 1fr; gap: 12px; padding: 0 20px 20px; height: calc(100vh - 170px); min-height: 420px; }
-#map { border-radius: 10px; border: 1px solid var(--line); z-index: 1; }
+#mapbox { border-radius: 10px; border: 1px solid var(--line); z-index: 1; }
 .mlist { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: auto; }
 .mi { padding: 9px 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
 .mi:hover, .mi.on { background: var(--accent-soft); }
 .mi b { display: block; font-weight: 600; }
 .mi span { color: var(--muted); font-size: 12px; }
 .mi .km { float: right; color: var(--ink); font-variant-numeric: tabular-nums; }
-@media (max-width: 760px) { .mapwrap { grid-template-columns: 1fr; height: auto; } #map { height: 55vh; } .mlist { max-height: 40vh; } }
+@media (max-width: 760px) { .mapwrap { grid-template-columns: 1fr; height: auto; } #mapbox { height: 55vh; } .mlist { max-height: 40vh; } }
+
+/* ---- controls: one height and one look for buttons, inputs, dropdowns and checkboxes ------- */
+:root { --ctl: 36px; }
+.btn, select.status, .search input, .connect input { height: var(--ctl); line-height: 1.2; }
+.btn { justify-content: center; white-space: nowrap; flex: none; }
+a.btn { text-decoration: none; color: var(--ink); }
+select.btn, select.status { display: inline-flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background-color: var(--panel); cursor: pointer; }
+select.btn:hover, select.status:hover { background-color: var(--hover); }
+select.btn.on { background-color: var(--accent-soft); border-color: #d6d0fb; color: #5b4bd5; }
+:is(.btn, select, input, textarea, .tab):focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+@supports (appearance: base-select) {
+  select.btn, select.status, select.btn::picker(select), select.status::picker(select) { appearance: base-select; }
+  select::picker(select) { margin-block: 4px; padding: 5px; min-width: anchor-size(width); max-height: min(320px, 60vh); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(16,24,40,.16); }
+  select option { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 34px; padding: 0 10px; border-radius: 7px; background: none; color: var(--ink); font-weight: 400; white-space: nowrap; cursor: pointer; outline: none; }
+  select option:hover, select option:focus-visible { background: var(--hover); }
+  select option:checked { background: var(--accent-soft); color: #5b4bd5; font-weight: 500; }
+  select option::checkmark { order: 1; content: "✓"; font-size: 12px; }
+  select option:not(:checked)::checkmark { visibility: hidden; }
+  select option[hidden] { display: none; }
+  select::picker-icon { content: ""; flex: none; width: 5px; height: 5px; margin: 0 1px 3px 0; border: solid var(--faint); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  select:open::picker-icon { margin-bottom: -3px; transform: rotate(225deg); }
+}
+@supports not (appearance: base-select) {  /* e.g. iPhone: keep the system list, style the closed control */
+  select.btn, select.status { -webkit-appearance: none; appearance: none; padding-right: 30px; background-repeat: no-repeat; background-position: right 11px center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%239aa1ad' stroke-width='1.5'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E"); }
+}
+
+input[type=checkbox] { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-content: center; width: 17px; height: 17px; margin: 0; border: 1.5px solid #cdd1d8; border-radius: 5px; background: var(--panel); cursor: pointer; }
+input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
+input[type=checkbox]:checked::after { content: ""; width: 4px; height: 8px; margin-top: -2px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.switch input[type=checkbox] { display: block; position: relative; width: 36px; height: 20px; border: 0; border-radius: 999px; background: #d5d8df; transition: background .15s; }
+.switch input[type=checkbox]::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; margin: 0; border: 0; border-radius: 50%; background: #fff; box-shadow: var(--shadow); transform: none; transition: left .15s; }
+.switch input[type=checkbox]:checked { background: var(--accent); }
+.switch input[type=checkbox]:checked::after { left: 18px; }
+.switch { color: var(--muted); font-weight: 500; flex: none; }
+@media (max-width: 640px) {
+  :root { --ctl: 42px; }
+  .search { max-width: none; flex-basis: 100%; }
+  .sgrid, .ins, .mapwrap { padding-left: 16px; padding-right: 16px; }
+  .filterbar, .kpis, .tabs { scrollbar-width: none; }
+}
 </style>
 </head>
 <body>
@@ -185,7 +246,7 @@ a { color: #5b4bd5; }
 <section class="connect" id="connect" hidden>
   <h2>Connect your application log</h2>
   <p>Open your private dashboard link once, or paste the key from it here (<code>DASH_KEY</code> in your <code>.env</code> file).
-     It's kept only in this browser and sent only to your Supabase project.</p>
+     It's kept only in this browser and sent only to your Supabase project. Each address (the live site, localhost, your phone) needs it once.</p>
   <input id="token" type="password" placeholder="Dashboard key" autocomplete="off">
   <button class="btn primary" id="save">Connect</button>
   <p id="err" style="color:#b42318"></p>
@@ -203,7 +264,7 @@ a { color: #5b4bd5; }
     <div class="kpis" id="kpis"></div>
   </div>
   <div class="filterbar" id="filterbar"></div>
-  <main class="board" id="board"></main>
+  <main class="board" id="kanban"></main>
 </div>
 
 <div id="view-jobs" hidden>
@@ -234,7 +295,7 @@ a { color: #5b4bd5; }
 
 <div id="view-searches" hidden>
   <div class="toolbar"><span class="updated" id="snote" style="margin-left:0">Times are India time. The cloud search picks up changes within a couple of minutes.</span></div>
-  <div class="sgrid" id="searches"></div>
+  <div class="sgrid" id="sgrid"></div>
 </div>
 
 <div id="view-map" hidden>
@@ -245,11 +306,11 @@ a { color: #5b4bd5; }
     <button class="btn" id="mloc">📍 Use my location</button>
     <span class="updated" id="mnote" style="margin-left:0"></span>
   </div>
-  <div class="mapwrap"><div class="mlist" id="mlist"></div><div id="map"></div></div>
+  <div class="mapwrap"><div class="mlist" id="mlist"></div><div id="mapbox"></div></div>
 </div>
 
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" aria-label="Job details"></aside>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Job details"></aside>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -568,7 +629,7 @@ async function initMap() {
     MAPDATA = await fetch("bpo.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject()).catch(liveBpos);
   } catch (e) { $("mnote").textContent = "Couldn't load the map: " + e.message; return; }
   MY = { lat: MAPDATA.center[0], lon: MAPDATA.center[1], label: "HSR Layout, Sector 7" };
-  MAP = L.map("map").setView([MY.lat, MY.lon], 13);
+  MAP = L.map("mapbox").setView([MY.lat, MY.lon], 13);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(MAP);
   renderMap();
 }
@@ -607,6 +668,7 @@ function setView() {
   if (!token) return;
   $("app").hidden = v !== "board"; $("view-insights").hidden = v !== "insights"; $("view-jobs").hidden = v !== "jobs"; $("view-map").hidden = v !== "map"; $("view-searches").hidden = v !== "searches";
   if (v === "searches") renderSearches();
+  window.scrollTo(0, 0);
   if (v === "map") initMap();
   if ((v === "jobs" || v === "insights") && !archive) loadArchive().catch(e => $("ins-note").textContent = $("jnote").textContent = "Couldn't load: " + e.message);
 }
@@ -711,6 +773,7 @@ const SEARCH_INFO = [
 ];
 const REPEATS = [[0, "Only at set times"], [10, "Every 10 minutes"], [20, "Every 20 minutes"], [30, "Every 30 minutes"], [60, "Every hour"], [120, "Every 2 hours"], [180, "Every 3 hours"], [360, "Every 6 hours"], [720, "Every 12 hours"], [1440, "Once a day"]];
 const IST_MS = 330 * 60e3;
+const TIMES = Array.from({ length: 96 }, (_, i) => `${String(i >> 2).padStart(2, "0")}:${String((i % 4) * 15).padStart(2, "0")}`);
 const conf = s => ({ enabled: true, every: s.every, times: [], off: [], ...SETTINGS.searches?.searches?.[s.id] });
 const clock = t => { const [h, m] = t.split(":").map(Number); return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
 const istWhen = d => new Date(d).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
@@ -743,7 +806,7 @@ function editRoles(track, change) {
   changeSearches(d => { const r = d.roles[track] ||= {}; r.add ||= []; r.remove ||= []; change(r); });
 }
 function renderSearches() {
-  if (!SETTINGS.searches) { $("searches").innerHTML = `<section class="panel">Loading search settings…</section>`; return; }
+  if (!SETTINGS.searches) { $("sgrid").innerHTML = `<section class="panel">Loading search settings…</section>`; return; }
   const cards = SEARCH_INFO.map(s => {
     const c = conf(s), st = SETTINGS.search_status?.[s.id], on = Object.keys(s.sources).filter(k => !c.off.includes(k));
     const next = c.enabled && on.length ? nextRun(c, st?.last) : null;
@@ -752,9 +815,10 @@ function renderSearches() {
       <div class="srow"><h3>${s.name}</h3><label class="switch"><input type="checkbox" data-act="enabled" ${c.enabled ? "checked" : ""}> On</label></div>
       <p class="hint">${st ? `Last run ${istWhen(st.finished || st.last)} · ${st.ok ? "finished" : "failed"}` : "No run recorded yet"}${next ? ` · next ${next - Date.now() < 9e4 ? "within a couple of minutes" : "about " + istWhen(next)}` : ""}${c.enabled ? "" : " · switched off"}</p>
       <div class="sblock"><div class="label">How often</div><select class="btn" data-act="every" aria-label="How often">${REPEATS.map(([v, t]) => `<option value="${v}" ${v === c.every ? "selected" : ""}>${t}</option>`).join("")}</select></div>
-      <div class="sblock"><div class="label">Also run at these times, every day</div><div class="schips">
-        ${c.times.map(t => `<span class="schip">${clock(t)}<button data-act="del-time" data-v="${t}" aria-label="Remove ${clock(t)}">×</button></span>`).join("")}
-        <input class="btn" type="time" data-time aria-label="Time to add"><button class="btn" data-act="add-time">Add time</button></div></div>
+      <div class="sblock"><div class="label">Also run at these times, every day</div>
+        ${c.times.length ? `<div class="schips" style="margin-bottom:8px">${c.times.map(t => `<span class="schip">${clock(t)}<button data-act="del-time" data-v="${t}" aria-label="Remove ${clock(t)}">×</button></span>`).join("")}</div>` : ""}
+        <div class="schips">
+        <select class="btn" data-time aria-label="Time to add"><option value="">Pick a time</option>${TIMES.filter(t => !c.times.includes(t)).map(t => `<option value="${t}">${clock(t)}</option>`).join("")}</select><button class="btn" data-act="add-time">Add time</button></div></div>
       <div class="sblock"><div class="label">Sources</div><div class="checks">${Object.entries(s.sources).map(([k, n]) => `<label><input type="checkbox" data-act="source" data-v="${k}" ${c.off.includes(k) ? "" : "checked"}> ${n}</label>`).join("")}</div></div>
       ${problem ? `<div class="warn">${problem}</div>` : ""}
     </section>`;
@@ -769,7 +833,7 @@ function renderSearches() {
       <p class="hint" style="margin-top:12px">Removing a role stops searching for it; similar titles can still come up through other roles. More roles make each search slower and more likely to be rate-limited.</p>
     </section>`;
   });
-  $("searches").innerHTML = cards.join("") + roles.join("");
+  $("sgrid").innerHTML = cards.join("") + roles.join("");
 }
 function searchAction(el) {
   const id = el.closest("[data-search]")?.dataset.search, track = el.closest("[data-roles]")?.dataset.roles, act = el.dataset.act, v = el.dataset.v;
@@ -792,9 +856,9 @@ function searchAction(el) {
     editRoles(track, r => names.forEach(n => { r.remove = r.remove.filter(x => x !== n); if (!defaults.includes(n) && !r.add.includes(n)) r.add.push(n); }));
   }
 }
-$("searches").addEventListener("click", e => { const el = e.target.closest("button[data-act]"); if (el) searchAction(el); });
-$("searches").addEventListener("change", e => { if (e.target.matches("input[type=checkbox][data-act], select[data-act]")) searchAction(e.target); });
-$("searches").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-role]")) searchAction(e.target.closest("[data-roles]").querySelector("[data-act=add-role]")); });
+$("sgrid").addEventListener("click", e => { const el = e.target.closest("button[data-act]"); if (el) searchAction(el); });
+$("sgrid").addEventListener("change", e => { if (e.target.matches("input[type=checkbox][data-act], select[data-act]")) searchAction(e.target); });
+$("sgrid").addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("[data-role]")) searchAction(e.target.closest("[data-roles]").querySelector("[data-act=add-role]")); });
 
 function visible(a) {
   const q = $("q").value.toLowerCase();
@@ -809,7 +873,7 @@ function render() {
   if ($("showall")) $("showall").onclick = () => { VIEW[TRACK] = {}; render(); };
   renderBar();
   const cols = COLS.filter(c => (c.id !== "skipped" || F.skip) && (c.id !== "error" || n("error")));
-  $("board").innerHTML = cols.map(c => {
+  $("kanban").innerHTML = cols.map(c => {
     const items = apps.filter(a => a.status === c.id && visible(a))
       .sort(sorter(view().sort, a => a.found_at, a => a.fit?.score));
     return `<section class="col" data-status="${c.id}">
@@ -848,7 +912,7 @@ function card(a) {
       ${a.track === "quick" && a.salary_max_lpa ? `<span class="tag">₹${Math.round(a.salary_max_lpa * 1e5 / 12 / 1000)}k/mo</span>` : ""}
       <span class="tag">${esc(a.source)}</span>
     </div>
-    <div class="foot"><span>${ago(a.found_at)}</span><span>${(a.events || []).length} updates</span></div>
+    <div class="foot"><span>${ago(a.found_at)}</span><span>${(a.events || []).length} update${(a.events || []).length === 1 ? "" : "s"}</span></div>
   </article>`;
 }
 
