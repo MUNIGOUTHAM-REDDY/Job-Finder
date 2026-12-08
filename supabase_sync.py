@@ -96,7 +96,8 @@ def main(root):
                      "data": a, "hash": digest(a)})
     jobs = {}
     for f in sorted((root / "jobs").glob("*/*.jsonl")):
-        for line in f.read_text().splitlines():
+        # split on "\n" only: job descriptions can contain U+2028, which splitlines() treats as a line break
+        for line in f.read_text().split("\n"):
             if line.strip():
                 j = clean(json.loads(line))
                 old = jobs.get(str(j["id"]))
